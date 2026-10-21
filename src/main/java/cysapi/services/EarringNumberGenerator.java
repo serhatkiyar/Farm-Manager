@@ -1,22 +1,26 @@
 package cysapi.services;
 
+import cysapi.models.animals.Animal;
 import cysapi.models.animals.Genus;
 
 public class EarringNumberGenerator {
-    private static int cowCounter = 1000;
-    private static int sheepCounter = 1000;
-    private static int goatCounter = 1000;
 
     public static synchronized String generate(String genus) {
 
         if (genus.equals(Genus.COW.getDisplayName())) {
-            return "TR-" + Genus.COW.getCode() + "-" + cowCounter++;
+            int next = Animal.getCowCounter() + 1;
+            Animal.setCowCounter(next);
+            return "TR-" + Genus.COW.getCode() + "-" + next;
         }
         else if (genus.equals(Genus.SHEEP.getDisplayName())) {
-            return "TR-" + Genus.SHEEP.getCode() + "-" + sheepCounter++;
+            int next = Animal.getSheepCounter() + 1;
+            Animal.setSheepCounter(next);
+            return "TR-" + Genus.SHEEP.getCode() + "-" + next;
         }
         else if (genus.equals(Genus.GOAT.getDisplayName())) {
-            return "TR-" + Genus.GOAT.getCode() + "-" + goatCounter++;
+            int next = Animal.getGoatCounter() + 1;
+            Animal.setGoatCounter(next);
+            return "TR-" + Genus.GOAT.getCode() + "-" + next;
         }
         else {
             return "TR-null-0000";

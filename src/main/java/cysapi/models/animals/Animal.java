@@ -3,6 +3,7 @@ package cysapi.models.animals;
 import cysapi.models.farm.Barn;
 import cysapi.services.EarringNumberGenerator;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -16,7 +17,7 @@ public class Animal {
     protected String gender;
     protected String healthStatus;
     protected String earringNumber;
-    private List<String> vaccinations;
+    private List<String> vaccinations = new ArrayList<>();
 
     public Animal(double weight, String gender, String healthStatus, String genus) {
         this.weight = weight;
@@ -56,7 +57,7 @@ public class Animal {
         return weight;
     }
 
-    public void setWeight(int weight) {
+    public void setWeight(double weight) {
         this.weight = weight;
     }
 
