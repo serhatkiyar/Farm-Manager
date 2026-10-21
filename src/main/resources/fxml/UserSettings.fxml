@@ -71,7 +71,7 @@
                             <font>
                                 <Font size="24.0" />
                             </font></Label>
-                        <TextField fx:id="nameTextField" maxHeight="45.0" maxWidth="300.0" minHeight="45.0" promptText="ex: Serum Çakı" VBox.vgrow="ALWAYS">
+                        <TextField fx:id="nameTextField" maxHeight="45.0" maxWidth="300.0" minHeight="45.0" promptText="ex: Serhat Kıyar" VBox.vgrow="ALWAYS">
                             <font>
                                 <Font size="24.0" />
                             </font></TextField>

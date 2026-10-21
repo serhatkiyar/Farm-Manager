@@ -35,7 +35,7 @@
                               <Font size="24.0" />
                           </font>
                       </TextField>
-                   <Button alignment="CENTER" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" styleClass="search-button" stylesheets="@../../css/AnimalSearch.css">
+                   <Button alignment="CENTER" mnemonicParsing="false" onAction="#findAnimal" prefHeight="50.0" prefWidth="50.0" styleClass="search-button" stylesheets="@../../css/AnimalSearch.css">
                        <graphic>
                            <ImageView fitHeight="32" fitWidth="32" preserveRatio="true">
                                <image>

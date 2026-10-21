@@ -116,6 +116,7 @@ public class MainViewController implements Initializable {
 
             );
 
+            healthPieChart.getData().clear();
             healthPieChart.getData().addAll(pieChartData);
             healthPieChart.setStyle("-fx-font-size: 16");
             totalAnimalCount.setText(String.valueOf(Farm.getInstance().getAllAnimals().size()));
@@ -154,7 +155,7 @@ public class MainViewController implements Initializable {
         VBox vBox = new VBox();
 
         // DOLULUK YÜZDESİ
-        Label yuzdeLabel = new Label("%" + doluluk * 100 );
+        Label yuzdeLabel = new Label(String.format("%%%.0f", doluluk * 100));
         yuzdeLabel.setFont(new Font("System", 20));
         yuzdeLabel.setAlignment(Pos.TOP_RIGHT);
 

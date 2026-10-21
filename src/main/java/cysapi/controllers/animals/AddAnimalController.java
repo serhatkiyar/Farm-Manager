@@ -86,6 +86,12 @@ public class AddAnimalController implements Initializable {
             return;
         }
 
+        if (gender == null || gender.isEmpty())
+        {
+            AlertService.showAlert("Hata", "Cinsiyet seçimi yapmanız gereklidir!");
+            return;
+        }
+
         if (healthStatus == null || healthStatus.isEmpty())
         {
             AlertService.showAlert("Hata", "Sağlık durumu seçimi yapmanız gereklidir!");
@@ -116,19 +122,27 @@ public class AddAnimalController implements Initializable {
             return;
         }
 
-        BarnService barnService = new BarnService();
-        Animal newAnimal = new Animal(weight, gender, healthStatus, genus);
+        Animal newAnimal;
+        if (genus.equals(cysapi.models.animals.Genus.COW.getDisplayName())) {
+            newAnimal = new cysapi.models.animals.Cow(weight, gender, healthStatus);
+        } else if (genus.equals(cysapi.models.animals.Genus.SHEEP.getDisplayName())) {
+            newAnimal = new cysapi.models.animals.Sheep(weight, gender, healthStatus);
+        } else if (genus.equals(cysapi.models.animals.Genus.GOAT.getDisplayName())) {
+            newAnimal = new cysapi.models.animals.Goat(weight, gender, healthStatus);
+        } else {
+            newAnimal = new Animal(weight, gender, healthStatus, genus);
+        }
         newAnimal.setBarnLocation(farm.findBarn(barnLocation));
 
-        if (barnService.addAnimalToBarn(newAnimal.getBarnLocation(), newAnimal))
+        if (BarnService.addAnimalToBarn(newAnimal.getBarnLocation(), newAnimal))
         {
-            AlertService.showAlert("Başarılı", "Hayvan başarıyla eklendi!");
+            AlertService.showAlert("Başarılı", "Hayvan başarıyla eklendi! Küpe No: " + newAnimal.getEarringNumber());
             Stage stage = (Stage) addButton.getScene().getWindow();
             stage.close();
         }
         else
         {
-            AlertService.showAlert("Hata", "Hayvan eklenirken bir sorun oluştu!");
+            AlertService.showAlert("Hata", "Seçilen ağıl kapasitesi dolu veya hayvan eklenemedi!");
         }
 
 

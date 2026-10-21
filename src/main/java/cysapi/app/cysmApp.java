@@ -13,7 +13,7 @@ public class cysmApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         stage.setTitle("Çiftlik Yönetim Sistemi - Login");
-        stage.getIcons().add(new Image("file:src/main/resources/images/logo.png"));
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/logo.png")));
 
         FXMLLoader fxmlLoader = new FXMLLoader(cysmApp.class.getResource("/fxml/LoginMenu.fxml"));
         Scene scene = new Scene(fxmlLoader.load());

@@ -38,7 +38,7 @@ public class MainMenuController implements Initializable{
     @FXML
     Label username;
 
-    String usernameText = "Serum Çakı";
+    String usernameText = "Serhat Kıyar";
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -94,14 +94,11 @@ public class MainMenuController implements Initializable{
         Parent root = loader.load();
         Scene scene = new Scene(root);
         stage.setScene(scene);
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/menu-bar-images/user-settings.png")));
         stage.show();
-
-        stage.getIcons().add(new Image("file:src/main/resources/images/menu-bar-images/user-settings.png"));
 
         UserSettingsController userSettingsController = loader.getController();
         userSettingsController.getMainController(this);
-
-
     }
     @FXML
     public void addAnimalButtonClick() throws IOException{
@@ -115,7 +112,8 @@ public class MainMenuController implements Initializable{
         Parent root = loader1.load();
         Scene addAnimalScene = new Scene(root);
         stage.setScene(addAnimalScene);
-        stage.getIcons().add(new Image("file:src/main/resources/images/menu-bar-images/add-animal.png"));
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/menu-bar-images/add-animal.png")));
+        stage.setOnHidden(e -> refreshIfOnMainView());
         stage.show();
     }
     @FXML
@@ -128,7 +126,8 @@ public class MainMenuController implements Initializable{
         stage.centerOnScreen();
         stage.setResizable(false);
         stage.setTitle("Çiftlik Yönetim Sistemi - Hayvan Silme");
-        stage.getIcons().add(new Image("file:src/main/resources/images/menu-bar-images/remove-animal.png"));
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/menu-bar-images/remove-animal.png")));
+        stage.setOnHidden(e -> refreshIfOnMainView());
         stage.show();
     }
     @FXML
@@ -143,7 +142,7 @@ public class MainMenuController implements Initializable{
         stage.setResizable(false);
         stage.centerOnScreen();
         stage.setTitle("Çiftlik Yönetim Sistemi - Ağıl Ekleme");
-        stage.getIcons().add(new Image("file:src/main/resources/images/menu-bar-images/add-barn.png"));
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/menu-bar-images/add-barn.png")));
         stage.show();
     }
     @FXML
@@ -156,7 +155,8 @@ public class MainMenuController implements Initializable{
         stage.centerOnScreen();
         stage.setResizable(false);
         stage.setTitle("Çiftlik Yönetim Sistemi - Hayvan Transferi");
-        stage.getIcons().add(new Image("file:src/main/resources/images/menu-bar-images/animal-transfer.png"));
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/menu-bar-images/animal-transfer.png")));
+        stage.setOnHidden(e -> refreshIfOnMainView());
         stage.show();
     }
     @FXML
@@ -169,7 +169,7 @@ public class MainMenuController implements Initializable{
         stage.setTitle("Çiftlik Yönetim Sistemi - Hayvan Aşılama");
         stage.centerOnScreen();
         stage.setResizable(false);
-        stage.getIcons().add(new Image("file:src/main/resources/images/menu-bar-images/vaccination.png"));
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/menu-bar-images/vaccination.png")));
         stage.show();
     }
     @FXML
@@ -179,6 +179,9 @@ public class MainMenuController implements Initializable{
         alert.setHeaderText(null);
         alert.setContentText("Oturumunuzu sonlandırmak istediğinize emin misiniz?");
 
+        if (alert.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
 
         Stage menuStage = (Stage) logoutButton.getScene().getWindow();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/LoginMenu.fxml"));
@@ -186,8 +189,8 @@ public class MainMenuController implements Initializable{
         Scene scene = new Scene(root);
         Stage stage = new Stage();
         stage.setScene(scene);
-        stage.setTitle("Çiftlik Yönetim Sistemi - Anasayfa");
-        stage.getIcons().add(new Image("file:src/main/resources/images/menu-bar-images/logo.png"));
+        stage.setTitle("Çiftlik Yönetim Sistemi - Login");
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/logo.png")));
         stage.setResizable(false);
         stage.centerOnScreen();
 
@@ -195,5 +198,13 @@ public class MainMenuController implements Initializable{
         stage.show();
     }
 
+    private void refreshIfOnMainView() {
+        try {
+            if (stage != null && stage.getTitle() != null && stage.getTitle().contains("Anasayfa")) {
+                mainMenuButtonClick();
+            }
+        } catch (IOException ignored) {
+        }
+    }
 
 }

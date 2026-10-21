@@ -29,7 +29,7 @@
                         <Font name="System Bold" size="18.0" />
                      </font>
                   </TextField>
-                  <Button mnemonicParsing="false" styleClass="search-button">
+                  <Button mnemonicParsing="false" onAction="#saveButtonClick" styleClass="search-button">
                      <graphic>
                         <ImageView fitHeight="45.0" fitWidth="45.0" preserveRatio="true">
                            <image>

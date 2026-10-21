@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cysapi.controllers.farm.BarnViewController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cysapi.controllers.farm.BarnViewController">
    <center>
       <VBox prefWidth="100.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER">
          <children>
@@ -21,17 +21,17 @@
                            <children>
                               <VBox maxWidth="532.0" spacing="15.0" style="-fx-border-color: gray; -fx-border-width: 0.3;" HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label maxWidth="1.7976931348623157E308" text="Ağıl İsmi" VBox.vgrow="ALWAYS">
+                                    <Label fx:id="barnNameInfoLabel" maxWidth="1.7976931348623157E308" text="Ağıl İsmi" VBox.vgrow="ALWAYS">
                                        <font>
                                           <Font size="38.0" />
                                        </font>
                                     </Label>
-                                    <Label maxWidth="1.7976931348623157E308" text="Doluluk Oranı" VBox.vgrow="ALWAYS">
+                                    <Label fx:id="occupancyLabel" maxWidth="1.7976931348623157E308" text="Doluluk Oranı" VBox.vgrow="ALWAYS">
                                        <font>
                                           <Font size="38.0" />
                                        </font>
                                     </Label>
-                                    <Label maxWidth="1.7976931348623157E308" text="Kapasite">
+                                    <Label fx:id="capacityLabel" maxWidth="1.7976931348623157E308" text="Kapasite">
                                        <font>
                                           <Font size="38.0" />
                                        </font>
@@ -43,17 +43,17 @@
                               </VBox>
                               <VBox spacing="15.0" style="-fx-border-color: gray; -fx-border-width: 0.3;" HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label maxWidth="1.7976931348623157E308" text="İnek">
+                                    <Label fx:id="cowCountLabel" maxWidth="1.7976931348623157E308" text="İnek">
                                        <font>
                                           <Font size="38.0" />
                                        </font>
                                     </Label>
-                                    <Label maxWidth="1.7976931348623157E308" text="Koyun">
+                                    <Label fx:id="sheepCountLabel" maxWidth="1.7976931348623157E308" text="Koyun">
                                        <font>
                                           <Font size="38.0" />
                                        </font>
                                     </Label>
-                                    <Label maxWidth="1.7976931348623157E308" text="Keçi">
+                                    <Label fx:id="goatCountLabel" maxWidth="1.7976931348623157E308" text="Keçi">
                                        <font>
                                           <Font size="38.0" />
                                        </font>
@@ -68,17 +68,17 @@
                               </VBox>
                               <VBox spacing="15.0" style="-fx-border-color: gray; -fx-border-width: 0.3;" HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label maxWidth="1.7976931348623157E308" text="Sağlıklı">
+                                    <Label fx:id="healthyCountLabel" maxWidth="1.7976931348623157E308" text="Sağlıklı">
                                        <font>
                                           <Font size="38.0" />
                                        </font>
                                     </Label>
-                                    <Label maxWidth="1.7976931348623157E308" text="Gebe">
+                                    <Label fx:id="pregnantCountLabel" maxWidth="1.7976931348623157E308" text="Gebe">
                                        <font>
                                           <Font size="38.0" />
                                        </font>
                                     </Label>
-                                    <Label maxWidth="1.7976931348623157E308" text="Enfeksiyon">
+                                    <Label fx:id="infectionCountLabel" maxWidth="1.7976931348623157E308" text="Enfeksiyon">
                                        <font>
                                           <Font size="38.0" />
                                        </font>

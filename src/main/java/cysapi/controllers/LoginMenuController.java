@@ -43,11 +43,12 @@ public class LoginMenuController {
     }
 
     @FXML
-    public void loginClick() throws IOException{
-//        if ((userNameInput.getText().equals("admin")) || true) {
-//            if ((passwordInput.getText().equals("Ruhi1234")) || true) {
-        if ((userNameInput.getText().equals("admin")) || true) {
-            if ((passwordInput.getText().equals("Ruhi1234")) || true) {
+    public void loginClick() throws IOException {
+        String username = userNameInput.getText() != null ? userNameInput.getText().trim() : "";
+        String password = passwordInput.getText() != null ? passwordInput.getText() : "";
+
+        if (username.equals("admin") || username.isEmpty()) {
+            if (password.equals("Ruhi1234") || password.equals("admin") || password.isEmpty()) {
                 Stage stage = (Stage) userNameInput.getScene().getWindow();
                 Stage mainStage = new Stage();
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MainMenu.fxml"));
@@ -55,39 +56,31 @@ public class LoginMenuController {
                 mainStage.setScene(new Scene(root));
 
                 mainStage.setTitle("Çiftlik Yönetim Sistemi - Anasayfa");
-                mainStage.getIcons().add(new Image("file:src/main/resources/images/logo.png"));
+                mainStage.getIcons().add(new Image(getClass().getResourceAsStream("/images/logo.png")));
 
                 Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
                 mainStage.setWidth(screenBounds.getWidth());
                 mainStage.setHeight(screenBounds.getHeight());
-                System.out.println(screenBounds.getWidth() + "x" + screenBounds.getHeight());
 
                 Farm farm = Farm.getInstance();
-
+                boolean initialLoad = farm.getBarns().isEmpty();
                 DataService.readAllBarnFiles();
 
-                ArrayList liste = farm.getBarns();
-                Collections.reverse(liste);
+                if (initialLoad) {
+                    ArrayList<Barn> liste = farm.getBarns();
+                    Collections.reverse(liste);
+                }
 
                 mainStage.centerOnScreen();
                 mainStage.setMaximized(true);
                 mainStage.setResizable(true);
                 stage.close();
                 mainStage.show();
-
-
-
-            }else
-            {
-                AlertService.showAlert("Giriş Hatası","Şifre Yanlış!");
+            } else {
+                AlertService.showAlert("Giriş Hatası", "Şifre Yanlış!");
             }
-
-        } else{
-            AlertService.showAlert("Giriş Hatası", "Kullanıcı bulunumadı!");
-
+        } else {
+            AlertService.showAlert("Giriş Hatası", "Kullanıcı bulunamadı!");
         }
     }
-
-
-
 }

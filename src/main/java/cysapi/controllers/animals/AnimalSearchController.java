@@ -47,6 +47,8 @@ public class AnimalSearchController implements Initializable {
     @FXML
     private CheckBox maleCheckBox, femaleCheckBox;
     @FXML
+    private TextField earringNumberTextField;
+    @FXML
     private TextField minWeightTextField, maxWeightTextField;
     private boolean isDataLoaded = false;
 
@@ -55,7 +57,6 @@ public class AnimalSearchController implements Initializable {
     public void initialize(URL location, ResourceBundle resources)
     {
         setupTableColumns();
-//        loadAnimalData();
         populateBarns();
         populateHealthStatuses();
 
@@ -192,7 +193,7 @@ public class AnimalSearchController implements Initializable {
             if (node instanceof CheckBox)
             {
                 CheckBox checkBox = (CheckBox) node;
-                if (checkBox.isSelected())
+                if (checkBox.isSelected() && !"Tümünü Seç".equals(checkBox.getText()))
                 {
                     selectedHealthStatuses.add(checkBox.getText());
                 }
@@ -232,6 +233,12 @@ public class AnimalSearchController implements Initializable {
     {
         ArrayList<Animal> allAnimals = Farm.getInstance().getAllAnimals();
         ArrayList<Animal> filteredAnimals = new ArrayList<>(allAnimals);
+
+        if (earringNumberTextField != null && earringNumberTextField.getText() != null && !earringNumberTextField.getText().trim().isEmpty())
+        {
+            String query = earringNumberTextField.getText().trim().toUpperCase();
+            filteredAnimals.removeIf(animal -> !animal.getEarringNumber().toUpperCase().contains(query));
+        }
 
         if (cowCheckBox.isSelected() || sheepCheckBox.isSelected() || goatCheckBox.isSelected())
         {
@@ -294,6 +301,9 @@ public class AnimalSearchController implements Initializable {
     @FXML
     public void clearFilters()
     {
+        if (earringNumberTextField != null) {
+            earringNumberTextField.clear();
+        }
         cowCheckBox.setSelected(false);
         sheepCheckBox.setSelected(false);
         goatCheckBox.setSelected(false);
@@ -308,7 +318,9 @@ public class AnimalSearchController implements Initializable {
         {
             if (node instanceof CheckBox)
             {
-                ((CheckBox) node).setSelected(false);
+                CheckBox cb = (CheckBox) node;
+                cb.setSelected(false);
+                cb.setDisable(false);
             }
         }
 
@@ -318,7 +330,10 @@ public class AnimalSearchController implements Initializable {
         {
             if (node instanceof CheckBox)
             {
-                ((CheckBox) node).setSelected(false);
+                CheckBox cb = (CheckBox) node;
+                cb.setSelected(false);
+                cb.setDisable(false);
+                cb.setStyle("-fx-opacity: 1;");
             }
         }
 

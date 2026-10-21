@@ -59,15 +59,18 @@ public class AnimalDeletionController implements Initializable {
 
     @FXML
     public void findAnimal() {
-        if (!ValidationService.validateEarringNumber(earringNumberTextField.getText())) {
+        String earringNumber = earringNumberTextField.getText().trim();
+        if (!ValidationService.validateEarringNumber(earringNumber)) {
             earringNumberTextField.clear();
             return;
         }
-        String earringNumber = earringNumberTextField.getText();
         List<Animal> animalList = SearchService.searchWithEarringNumber(Farm.getInstance().getAllAnimals(), earringNumber);
-        Animal animal = animalList.getFirst();
+        if (animalList.isEmpty()) {
+            AlertService.showAlert("Hata", "Girilen küpe numarasına sahip bir hayvan bulunamadı.");
+            return;
+        }
+        Animal animal = animalList.get(0);
         animalViewController.loadData(animal);
-        System.out.println("Toplam Hayvan Sayısı: " + Farm.getInstance().getAllAnimals().size());
     }
 
     @FXML

@@ -27,7 +27,7 @@
                         </ImageView>
                         <VBox alignment="CENTER">
                            <children>
-                              <Label fx:id="username" maxWidth="1.7976931348623157E308" styleClass="username" text="Serum Çakı">
+                              <Label fx:id="username" maxWidth="1.7976931348623157E308" styleClass="username" text="Serhat Kıyar">
                                  <font>
                                     <Font name="Roboto Bold" size="30.0" />
                                  </font>
